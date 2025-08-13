@@ -7,11 +7,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
 
 import io.smallrye.mutiny.Uni;
 import io.vertx.core.json.JsonObject;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,7 +31,7 @@ public class SimulatorService {
         for (int i = 0; i < count; i++) {
             unis.add(activityTrackingService.trackActivity(generateActivity(products.product(group))));
         }
-        return Uni.combine().all().unis(unis).combinedWith(l -> {
+        return Uni.combine().all().unis(unis).with(l -> {
             log.info("Finished simulating " + count + " activities");
             return count;
         });
